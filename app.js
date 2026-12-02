@@ -4,7 +4,7 @@
  */
 'use strict';
 (function () {
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
 
   /* ================================================================== */
   /* Small helpers                                                      */
@@ -1708,6 +1708,34 @@
   });
   window.addEventListener('appinstalled', () => { deferredInstall = null; toast('ایپ انسٹال ہو گئی ✓'); });
 
+
+  /* ================================================================== */
+  /* Jameel Noori Nastaleeq                                             */
+  /* ================================================================== */
+  async function loadJameelNoori() {
+    try {
+      if (!window.FontFace || !document.fonts) return;
+      const local = await document.fonts.load('16px JameelNooriLocal', 'گھر کا حساب').catch(() => []);
+      if (local && local.length) return; // already installed on this computer
+      const parts = await Promise.all(['jn-1.bin', 'jn-2.bin'].map((u) => fetch(u).then((r) => {
+        if (!r.ok) throw new Error('font ' + r.status);
+        return r.arrayBuffer();
+      })));
+      const buf = new Uint8Array(parts[0].byteLength + parts[1].byteLength);
+      buf.set(new Uint8Array(parts[0]), 0);
+      buf.set(new Uint8Array(parts[1]), parts[0].byteLength);
+      const face = new FontFace('JameelNoori', buf.buffer, {
+        display: 'swap',
+        sizeAdjust: '135%',
+        unicodeRange: 'U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F'
+      });
+      await face.load();
+      document.fonts.add(face);
+    } catch (e) {
+      // keep the built-in Nastaliq font if anything goes wrong
+    }
+  }
+
   /* ================================================================== */
   /* Boot                                                               */
   /* ================================================================== */
@@ -1722,6 +1750,7 @@
       return;
     }
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    loadJameelNoori();
     history.replaceState({ view: S.view }, '');
     const hasConnectLink = /^#connect=/.test(location.hash);
     if (!S.conf.url && !S.conf.skippedSetup && !S.records.size && !hasConnectLink) renderWelcome();

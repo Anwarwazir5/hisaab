@@ -1,4 +1,13 @@
 /* Anwar Shakir — گھر کا حساب */
+/* Jameel Noori Nastaleeq: used straight from the computer when it is installed there;
+   otherwise app.js loads the app's own copy (jn-1.bin + jn-2.bin) as the 'JameelNoori' family. */
+@font-face {
+  font-family: 'JameelNooriLocal';
+  src: local('Jameel Noori Nastaleeq'), local('JameelNooriNastaleeq'), local('Jameel Noori Nastaleeq Regular');
+  font-display: block;
+  size-adjust: 135%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
 @font-face {
   font-family: 'Nastaliq';
   src: url(nastaliq-400.woff2) format('woff2');
@@ -34,7 +43,7 @@
   --radius: 18px;
   --shadow: 0 1px 2px rgba(16, 32, 29, .05), 0 6px 18px rgba(15, 118, 110, .07);
   --nav-h: 66px;
-  --font: 'Nastaliq', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font: 'JameelNooriLocal', 'JameelNoori', 'Nastaliq', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --num: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
